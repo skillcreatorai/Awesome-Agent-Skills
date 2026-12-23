@@ -163,6 +163,7 @@ This repo curates the best in one place. Quality over quantity. All skills follo
 | [git-pushing](https://github.com/mhattingpete/claude-skills-marketplace) | Automate git operations and repository interactions | External |
 | [review-implementing](https://github.com/mhattingpete/claude-skills-marketplace) | Evaluate code implementation plans | External |
 | [test-fixing](https://github.com/mhattingpete/claude-skills-marketplace) | Detect failing tests and propose fixes | External |
+| [device-handoff](./device-handoff) | Save and resume structured context handoffs across cloud/mobile and local/laptop sessions via GitHub or Drive | `npx ai-agent-skills install device-handoff` |
 
 ### Security & Systems
 
