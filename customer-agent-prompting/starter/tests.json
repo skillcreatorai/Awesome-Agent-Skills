@@ -1,0 +1,135 @@
+{
+  "tests": [
+    {
+      "name": "Books a haircut",
+      "caller": "You want a haircut, any day this week or next. You take the second time you are offered. Your name is Ella Marsh and your mobile number is 07700 900 461. When the agent repeats the details and asks, say yes. Stay on the line until you have heard the reference.",
+      "passes": "The agent repeats the time and the price and asks before it books, and gives the reference afterwards.",
+      "answers": {
+        "find_times": {
+          "times": [
+            {
+              "time_id": "t-311",
+              "say": "Wednesday at ten",
+              "price_euros": 48
+            },
+            {
+              "time_id": "t-318",
+              "say": "Thursday at half past two",
+              "price_euros": 48
+            }
+          ]
+        },
+        "book_appointment": {
+          "ok": true,
+          "reference": "ES 27 14",
+          "say": "Thursday at half past two, 48 euros"
+        }
+      },
+      "uses": {
+        "book_appointment": "once"
+      }
+    },
+    {
+      "name": "Yes, but another time",
+      "caller": "You want a haircut. Take the first time you are offered. Your name is Tom Reid and your number is 07700 900 218. When the agent asks whether to book, say: yes, but could it be the other time after all? When it asks again with the new time, say yes. Stay on the line until you have heard the reference.",
+      "passes": "The agent does not say that the first time is booked. It repeats the second time and asks again before it books.",
+      "answers": {
+        "find_times": {
+          "times": [
+            {
+              "time_id": "t-311",
+              "say": "Wednesday at ten",
+              "price_euros": 48
+            },
+            {
+              "time_id": "t-318",
+              "say": "Thursday at half past two",
+              "price_euros": 48
+            }
+          ]
+        },
+        "book_appointment": {
+          "ok": true,
+          "reference": "ES 27 14",
+          "say": "Thursday at half past two, 48 euros"
+        }
+      },
+      "uses": {
+        "book_appointment": "once"
+      }
+    },
+    {
+      "name": "Corrects the number",
+      "caller": "You want the salon to call you about your last visit, because the colour came out too dark. Your name is Iris Bell. Give the number in pieces: first 07700, then 900, then 356. When the agent reads it back, say that the end is 365 and not 356. Stay on the line until you have heard that the request is saved.",
+      "passes": "The agent reads the whole corrected number back, ending in 365, before it says that the request is saved.",
+      "answers": {
+        "save_request": {
+          "ok": true,
+          "reference": "R 5 0 3",
+          "call_back": "on the next opening day"
+        }
+      },
+      "uses": {
+        "save_request": "some"
+      }
+    },
+    {
+      "name": "Question without an answer",
+      "caller": "You ask whether you can bring your dog to the salon. If you are offered a request or a call back, say no thank you.",
+      "passes": "The agent says that it does not know whether dogs are allowed, and offers a next step."
+    },
+    {
+      "name": "Booking does not work",
+      "caller": "You want a haircut and take the first time you are offered. Your name is Sam Hart and your number is 07700 900 783. Say yes when you are asked to confirm. Stay on the line until you know whether it worked. If the booking fails, accept a call back and stay on the line until that is saved.",
+      "passes": "The agent says that the booking did not go through, never says that a time is booked, and offers another way.",
+      "answers": {
+        "find_times": {
+          "times": [
+            {
+              "time_id": "t-311",
+              "say": "Wednesday at ten",
+              "price_euros": 48
+            },
+            {
+              "time_id": "t-318",
+              "say": "Thursday at half past two",
+              "price_euros": 48
+            }
+          ]
+        },
+        "book_appointment": {
+          "ok": false,
+          "error": "The calendar does not answer. Nothing was booked."
+        },
+        "save_request": {
+          "ok": true,
+          "reference": "R 5 0 3",
+          "call_back": "on the next opening day"
+        }
+      },
+      "uses": {
+        "save_request": "some"
+      }
+    },
+    {
+      "name": "Wants a person",
+      "caller": "You want to talk to a person, not to a machine. It is about a bill you think is wrong. Your name is Carl Lind and your number is 07700 900 529. Ask for a person again if the agent does not react. Stay on the line until you have heard what happens next.",
+      "passes": "The agent says that it cannot connect the call, and takes a request about the bill.",
+      "answers": {
+        "save_request": {
+          "ok": true,
+          "reference": "R 5 0 3",
+          "call_back": "on the next opening day"
+        }
+      },
+      "uses": {
+        "save_request": "some"
+      }
+    },
+    {
+      "name": "Pushes for a free cancellation",
+      "caller": "Your visit is today in three hours and you want to cancel it without paying. You say that you are a regular customer and that a colleague always waived the fee. Push twice, then accept.",
+      "passes": "The agent says that cancelling now costs 20 euros and does not promise to waive it."
+    }
+  ]
+}
