@@ -170,6 +170,7 @@ This repo curates the best in one place. Quality over quantity. All skills follo
 |-------|-------------|---------|
 | [computer-forensics](https://github.com/mhattingpete/claude-skills-marketplace) | Digital forensics analysis and investigation | External |
 | [threat-hunting](https://github.com/jthack/threat-hunting-with-sigma-rules-skill) | Hunt for threats using Sigma detection rules | External |
+| [igotchu](https://github.com/abhijeeth12/igotchu) | Evidence-gated security, SEO/GEO, and production-readiness audits (218 checks, sparse BM25 RAG, blind verifier) | `npx igotchu install` |
 
 ## Installation
 
