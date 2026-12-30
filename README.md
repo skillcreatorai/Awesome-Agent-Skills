@@ -144,6 +144,7 @@ This repo curates the best in one place. Quality over quantity. All skills follo
 | [theme-factory](./theme-factory) | Apply professional font and color themes | `npx ai-agent-skills install theme-factory` |
 | [video-downloader](./video-downloader) | Download videos from YouTube and other platforms | `npx ai-agent-skills install video-downloader` |
 | [algorithmic-art](https://github.com/skillcreatorai/Ai-Agent-Skills) | Generative art with p5.js | `npx ai-agent-skills install algorithmic-art` |
+| [ecommerce-image-video-preflight-checklist](https://github.com/ApexerAI/ecommerce-image-video-preflight-checklist) | 4 MIT-licensed `SKILL.md` Agent Skills for catalog image RGB 255 checks, tall detail-page slicing, ICC/EXIF/XMP auditing, and 9:16 video safe-zone preflighting | `npx skills add ApexerAI/ecommerce-image-video-preflight-checklist` |
 
 ### Productivity & Organization
 
